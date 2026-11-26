@@ -477,6 +477,7 @@ main{padding:32px 16px 56px}
 .banner-hover{position:fixed;z-index:2500;max-width:300px;padding:12px 15px;background:#fff;color:#22345a;border:1px solid #d8dbe3;box-shadow:0 5px 24px #15244033;border-radius:6px;font-size:13px;line-height:1.7;white-space:pre-line;pointer-events:none}.banner [data-banner-tip]{cursor:crosshair}.banner .stack span:hover,.banner .stack span:focus-visible{outline:2px solid #fff;outline-offset:-1px;filter:brightness(1.12)}.banner .stack{min-width:0}.ban-legend{flex-wrap:wrap;gap:4px 12px}.ban-legend span{white-space:nowrap}
 .export-choice{max-width:480px;padding:30px;border:1px solid var(--line);color:var(--ink);background:var(--paper)}.export-choice::backdrop{background:#14234088}.export-choice p{font-size:13px;color:var(--sub);margin:8px 0 20px}.export-choice h3{margin:0 0 24px}.export-choice .btn{min-width:260px}.web-export-stage{box-sizing:border-box;position:fixed;left:-20000px;top:0;width:1120px;padding:28px;background:#fcfaf6;color:#22345a;z-index:-1;font:14px Meiryo,sans-serif}.web-export-stage>h2{font-size:24px;font-weight:500;border-bottom:2px solid #22345a;padding-bottom:14px;margin:0 0 22px}.web-export-stage .ch-h{display:none}.web-export-stage .chapter{margin:0;padding:0}.web-export-stage .web-export-source{font-size:11px;color:#71809c;line-height:1.6;margin:18px 0 0}.web-export-stage .plan-scroll{overflow:visible}.web-export-stage *{animation:none!important;transition:none!important}.web-export-stage .banner{padding:28px}.web-export-stage .ban-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.45fr)!important;gap:32px}.web-export-stage .ban-grid>div:last-child{grid-column:auto!important}.web-export-stage .more[hidden]{display:none}
 .period-coverage{margin:0 0 48px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--sub);font-size:12px}.period-coverage b{color:var(--navy);width:100%}.period-coverage a{color:var(--navy);text-decoration:none}.visitor-controls{margin-bottom:0!important}.visitor-controls label{font-size:13px}
+.simple01-details{border-bottom:1px solid var(--line,#dedbd7);padding:12px 0;color:var(--navy,#203456);font-size:13px}.simple01-details summary{cursor:pointer;width:fit-content}.simple01-details .ctrl{margin-bottom:0}.visitor-controls{align-items:center} .banner details.ban-src summary{cursor:pointer}.banner details.ban-src>div{padding-top:12px}
 </style>
 </head>
 <body>
@@ -506,11 +507,9 @@ main{padding:32px 16px 56px}
 <!-- ───────── 01 ───────── -->
 <section class="chapter" id="ch1" aria-labelledby="h1t">
 <div class="ch-h"><span class="ch-no" aria-hidden="true">01</span><h2 id="h1t">訪日客の基本</h2><p>人数・国籍・性別・年代・初訪日の割合</p><div class="exp"><button class="btn" id="expDemo" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>PPT出力</button></div></div>
-<div class="ctrl visitor-controls"><div class="fld"><label for="aVisitPeriod">訪日人数の対象期間</label><select id="aVisitPeriod"></select></div><div class="fld"><span>人数の比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="aVisitCmpOn"><span class="tk"></span>同じ月数で比較</label><select id="aVisitCmp" aria-label="訪日人数の比較期間" hidden></select></div></div></div>
-<div class="ctrl">
-<div class="fld"><span>属性・内訳の調査期間</span><select id="aPeriod" aria-label="期間"></select></div>
-<div class="fld"><span>属性の比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="aCmpOn"><span class="tk"></span>比較する</label><select id="aCmp" aria-label="比較対象" hidden></select></div></div>
-</div>
+<div class="ctrl visitor-controls"><div class="fld"><label for="aVisitYear">表示する年</label><select id="aVisitYear"></select></div><div class="fld"><span>人数の比較</span><label class="switch"><input type="checkbox" id="aVisitCmpOn"><span class="tk"></span>前年同期と比較</label></div><span id="aVisitCurrent" class="muted" aria-live="polite"></span></div>
+<details class="simple01-details"><summary>期間を詳しく指定</summary><div class="ctrl"><div class="fld"><label for="aVisitPeriod">集計する月まで</label><select id="aVisitPeriod"></select></div><select id="aVisitCmp" aria-label="訪日人数の比較期間" hidden></select></div></details>
+<details class="simple01-details"><summary>属性の条件を変更</summary><div class="ctrl"><div class="fld"><span>属性・内訳の調査期間</span><select id="aPeriod" aria-label="属性の調査期間"></select></div><div class="fld"><span>属性の比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="aCmpOn"><span class="tk"></span>比較する</label><select id="aCmp" aria-label="属性の比較対象" hidden></select></div></div></div></details>
 <div class="banner">
 <div class="ban-grid">
 <div>
@@ -532,7 +531,7 @@ main{padding:32px 16px 56px}
 <div class="demo-kpis" id="bKpi"></div>
 </div>
 </div>
-<p class="ban-note" id="bSurveyScope"></p><div class="ban-src">訪日客数：日本政府観光局（JNTO）「訪日外客数」（クルーズ客を含む。一般客・クルーズ客の内訳は観光庁集計）。属性：観光庁「インバウンド消費動向調査」の回答者構成（ウェイトバック済、15歳以上）。2026年は速報値。</div>
+<details class="ban-src"><summary>人数の内訳・データの出典</summary><p class="ban-note" id="bSurveyScope"></p><div>訪日客数：日本政府観光局（JNTO）「訪日外客数」（クルーズ客を含む。一般客・クルーズ客の内訳は観光庁集計）。属性：観光庁「インバウンド消費動向調査」の回答者構成（ウェイトバック済、15歳以上）。2026年は速報値。</div></details>
 </div>
 </section>
 
@@ -1013,7 +1012,14 @@ VISITOR_PERIODS.forEach(v=>{const prior='visit-'+(+v.year-1)+'-'+v.n;if(JV_P[pri
 function visitorSelection(){const period=typeof SV!=='undefined'?SV.period:VISITOR_PERIODS.at(-1).id;return {period,cmp:typeof SV!=='undefined'&&SV.cmpOn?SV.cmp:null};}
 function visitorMarkets(pid){return String(pid).startsWith('visit-')?COUNTRIES.filter(c=>c!=='その他'&&jv(pid,c)!==null):COUNTRIES;}
 function addVisitorTable(p,pid,cmp){const rows=visitorMarkets(pid).slice().sort((a,b)=>jv(pid,b)-jv(pid,a));rows.push('総数');for(let i=0;i<rows.length;i+=12){const sl=p.addSlide();pptHeader(sl,'ローデータ｜JNTO訪日外客数（'+PERIOD_SHORT[pid]+'）','公表済み月の累計。属性調査・一般客の対象人数とは別系列。');sl.addTable([['国籍・地域',PERIOD_SHORT[pid]+'（人）',...(cmp?[PERIOD_SHORT[cmp]+'（人）','増減率']:[])],...rows.slice(i,i+12).map(c=>[c,jv(pid,c),...(cmp?[jv(cmp,c),fmtPct(pctChange(jv(pid,c),jv(cmp,c)))]:[])])],{x:.4,y:1,w:9.2,fontFace:PPT.font,fontSize:10,rowH:.26,border:{type:'solid',pt:.5,color:PPT.line}});pptFooter(sl,SRC_M);}}
-function initVisitorPeriods(){const el=$('aVisitPeriod');VISITOR_PERIODS.slice().reverse().forEach(v=>opt(el,v.id,v.label));el.value=SV.period;const fill=()=>{const v=VISITOR_PERIODS.find(v=>v.id===SV.period),cs=VISITOR_PERIODS.filter(x=>x.n===v.n&&x.id!==v.id).slice().reverse();$('aVisitCmp').innerHTML='';cs.forEach(x=>opt($('aVisitCmp'),x.id,x.label));if(!cs.some(x=>x.id===SV.cmp))SV.cmp=YOY_PAIR[SV.period]||cs[0]?.id||null;$('aVisitCmp').value=SV.cmp;$('aVisitCmp').hidden=!SV.cmpOn;$('aVisitCmpOn').disabled=!cs.length;if(!cs.length)SV.cmpOn=false;};fill();el.onchange=()=>{SV.period=el.value;SV.cmp=YOY_PAIR[SV.period]||null;fill();renderBanner();};$('aVisitCmpOn').onchange=e=>{SV.cmpOn=e.target.checked;fill();renderBanner();};$('aVisitCmp').onchange=e=>{SV.cmp=e.target.value;renderBanner();};const last=VISITOR_PERIODS.at(-1),ds=DS.map(x=>x.ym).sort().at(-1);$('periodCoverage').innerHTML='<b>収録データの対象期間</b><a href="#ch1">訪日人数・月別：'+last.label+'</a><a href="#ch2">属性・消費・免税購入調査：'+DATA.periods.at(-1).label+'</a><a href="#ch3">ニーズ・情報源：'+DATA3.periods.at(-1).label+'</a><a href="#dsBlock">百貨店免税売上：'+ds.slice(0,4)+'年'+(+ds.slice(5))+'月まで収録</a><a href="#chR">地域統計：各図に対象期間を表示</a>';}
+function initVisitorPeriods(){
+const el=$('aVisitPeriod'),year=$('aVisitYear');
+[...new Set(VISITOR_PERIODS.map(v=>JV_P[v.id][0]))].sort((a,b)=>b-a).forEach(y=>opt(year,String(y),y+'年'));
+year.value=String(JV_P[SV.period][0]);
+const fill=()=>{const y=+year.value,vs=VISITOR_PERIODS.filter(x=>String(JV_P[x.id][0])===String(y)).slice().reverse();el.innerHTML='';vs.forEach(x=>opt(el,x.id,x.n===12?'12月まで（通年）':x.n+'月まで'));el.value=SV.period;SV.cmp=YOY_PAIR[SV.period]||null;$('aVisitCmp').innerHTML='';if(SV.cmp)opt($('aVisitCmp'),SV.cmp,PERIOD_SHORT[SV.cmp]);$('aVisitCmp').value=SV.cmp;$('aVisitCmp').hidden=true;$('aVisitCmpOn').disabled=!SV.cmp;if(!SV.cmp)SV.cmpOn=false;$('aVisitCmpOn').checked=SV.cmpOn;$('aVisitCurrent').textContent=PERIOD_SHORT[SV.period]+(SV.period===VISITOR_PERIODS.at(-1).id?'・最新':'');};
+fill();year.onchange=()=>{SV.period=VISITOR_PERIODS.filter(v=>String(JV_P[v.id][0])===year.value).at(-1).id;fill();renderBanner();};
+el.onchange=()=>{SV.period=el.value;fill();renderBanner();};$('aVisitCmpOn').onchange=e=>{SV.cmpOn=e.target.checked;fill();renderBanner();};
+const last=VISITOR_PERIODS.at(-1),ds=DS.map(x=>x.ym).sort().at(-1);$('periodCoverage').innerHTML='<b>収録データの対象期間</b><a href="#ch1">訪日人数・月別：'+last.label+'</a><a href="#ch2">属性・消費・免税購入調査：'+DATA.periods.at(-1).label+'</a><a href="#ch3">ニーズ・情報源：'+DATA3.periods.at(-1).label+'</a><a href="#dsBlock">百貨店免税売上：'+ds.slice(0,4)+'年'+(+ds.slice(5))+'月まで収録</a><a href="#chR">地域統計：各図に対象期間を表示</a>';}
 
 const PER3 = {};
 DATA3.periods.forEach(p => { PER3[p.id] = p; });
@@ -1599,11 +1605,8 @@ $('bTotal').innerHTML = nf(jv(vp, '総数')) + '<small>人</small>';
 const y = YOY_PAIR[vp];
 $('bYoy').innerHTML = y ? (PERIOD_LEN[vp] === 12 ? '前年比 ' : '前年同期比 ') + chgSpan(pctChange(jv(vp, '総数'), jv(y, '総数'))) : '';
 $('bNote').textContent=(DATA_M.cumulative?.[JV_P[vp][0]+'-'+String(JV_P[vp][1]).padStart(2,'0')]?'JNTO公表累計':'JNTO月次公表値の合計')+'（クルーズ客を含む）';$('bSurveyPeriod').textContent=PERIOD_SHORT[SA.period];$('bSurveyScope').textContent='属性・人数内訳の調査期間：'+PERIOD_SHORT[SA.period]+'。一般客 '+fmtMan(p.vis['全体'])+'万人／クルーズ客 '+fmtMan(p.cruise)+'万人。観光庁調査の集計値です。';
-if (vcmp) {
-$('bCmp').hidden = false;
-$('bCmp').innerHTML = '<div class="lbl">比較：' + PERIOD_SHORT[vcmp] + '</div><div><span class="val">' + nf(jv(vcmp, '総数')) + '人</span><span class="chg">' +
-chgSpan(pctChange(jv(vp, '総数'), jv(vcmp, '総数'))) + '</span></div>' + (PERIOD_LEN[vp] !== PERIOD_LEN[vcmp] ? '<div class="lbl">※期間の長さが異なるため参考比較</div>' : '');
-} else $('bCmp').hidden = true;
+$('bCmp').hidden=true;
+$('bTotal').setAttribute('tabindex','0');$('bTotal').dataset.bannerTip=PERIOD_SHORT[vp]+'：'+nf(jv(vp,'総数'))+'人'+(vcmp?'\n比較 '+PERIOD_SHORT[vcmp]+'：'+nf(jv(vcmp,'総数'))+'人':'');
 const top = visitorMarkets(vp).slice().sort((a, b) => jv(vp, b) - jv(vp, a)).slice(0, 8);
 const mx = Math.max.apply(null, top.map(c => Math.max(jv(vp, c), vcmp ? jv(vcmp, c) : 0)));
 $('bTopLegend').hidden = false;
@@ -2282,4 +2285,3 @@ startRegions();
 </script>
 </body>
 </html>
-
