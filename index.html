@@ -550,6 +550,9 @@ main{padding:32px 16px 56px}
 .pack-small:hover{color:var(--accent)}
 @media (max-width:640px){.ds-top{flex-direction:column-reverse;align-items:stretch}.ds-big{text-align:left}}
 #chR .region-source a{color:var(--navy)}
+
+.lg-m .seg{display:inline-flex;align-items:center;gap:0;margin-right:14px}.lg-m .seg-l{font-size:12px;color:var(--sub);margin-right:10px}.lg-m .seg button{border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-size:12.5px;font-weight:bold;padding:5px 16px;cursor:pointer}.lg-m .seg button+button{border-left:0}.lg-m .seg button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+.lg-m .seg,.lg-m .seg-l{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -625,7 +628,7 @@ main{padding:32px 16px 56px}
 </div>
 <p class="lead" id="mLead"></p>
 <p class="warn" id="mWarn" hidden></p>
-<div class="legend lg-m"><label class="switch"><input type="checkbox" id="mOv" checked><span class="tk"></span>休暇と連休を重ねて表示</label><span class="ovk"><i class="lg-holz"></i>3日以上の連休</span><span class="ovk"><i class="lg-motz"></i>休暇シーズン（当社整理）</span><span><i class="lg-anom"></i>特殊要因のある月（※）</span><span class="season-legend" id="seasonLegend"></span></div>
+<div class="legend lg-m"><span class="seg" role="group" aria-label="グラフに重ねる情報"><span class="seg-l">重ねて表示</span><button type="button" data-ov="0" aria-pressed="true">季節</button><button type="button" data-ov="1" aria-pressed="false">連休</button></span><span class="ovk" hidden><i class="lg-holz"></i>3日以上の連休</span><span><i class="lg-motz"></i>休暇シーズン（当社整理）</span><span><i class="lg-anom"></i>特殊要因のある月（※）</span><input type="checkbox" id="mOv" hidden><span id="seasonLegend" hidden></span></div>
 <div class="sea-wrap"><div id="mSea"></div></div>
 <p class="q" id="mNote"></p>
 <details class="fold" id="fTrend"><summary id="fTrendS"></summary>
@@ -1854,7 +1857,7 @@ const yrN = +SM.yr, dim = m => new Date(yrN, m, 0).getDate();
 const xm = i => L + PW * (i + 0.5) / 12, xd = (m, d) => L + PW * ((m - 1) + (d - 1) / dim(m)) / 12;
 // overlay items
 const hol = SM.ov ? ((HOL[c] && HOL[c][SM.yr]) || []).filter(x => holDays(SM.yr, x) >= 3) : [];
-const mot = SM.ov ? (MOT[c] || []) : [];
+const mot = MOT[c] || [];
 const chips = hol.map(x => ({ s: xd(x[0], x[1]), e: xd(x[2], x[3]) + PW / 12 / dim(x[2]), lab: x[4].split('（')[0], n: holDays(SM.yr, x), tip: x[4] + '　' + x[0] + '/' + x[1] + '〜' + x[2] + '/' + x[3] }));
 const lanes = [];
 chips.sort((p, q) => p.s - q.s).forEach(ch => {
@@ -1868,8 +1871,15 @@ let g = '<defs><filter id="mSh" x="-10%" y="-30%" width="120%" height="160%"><fe
 // month columns & icons
 MON.forEach((m, i) => {
 if (i) g += '<line x1="' + (L + PW * i / 12) + '" x2="' + (L + PW * i / 12) + '" y1="' + plotTop + '" y2="' + plotBot + '" stroke="var(--line)" stroke-dasharray="2 4"/>';
-const symbols=commonInMonth(i+1); g += symbols.map((name,k)=>seasonSymbol(name,xm(i)-(symbols.length*26)/2+k*26,4,24)).join('');
+
 });
+// season layer: pale background per season, small label at the top
+if (!SM.ov) MOT_COMMON.forEach(x => spanSegs(x[0], x[1]).forEach((sg, k) => {
+const col = (SEASON_ART[x[2]] || {}).color || 'var(--accent)', x0 = L + PW * (sg[0] - 1) / 12, x1 = L + PW * sg[1] / 12;
+g += '<rect x="' + x0 + '" y="' + (plotTop - 26) + '" width="' + (x1 - x0) + '" height="' + (plotBot - plotTop + 26) + '" fill="' + col + '" fill-opacity=".09"/>';
+if (k === 0 || sg[1] - sg[0] >= 1) g += '<text x="' + ((x0 + x1) / 2) + '" y="' + (plotTop - 9) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + col + '">' + x[2] + '</text>';
+g += '<title>' + x[2] + 'のシーズン（一般的な傾向・当社整理）</title>';
+}));
 // holiday soft bands (plot area) with a dashed connector down to the label
 chips.forEach(ch => {
 g += '<rect x="' + ch.s.toFixed(1) + '" y="' + plotTop + '" width="' + Math.max(3, ch.e - ch.s).toFixed(1) + '" height="' + (plotBot - plotTop) + '" rx="3" fill="var(--accent)" fill-opacity=".10"/>';
@@ -2006,7 +2016,7 @@ tl += '</div>' + MON.map((m, i) => '<div class="sm sm-s" style="grid-row:2;grid-
 return { main: h, trend: tr, tl: tl };
 }
 
-const SM = { country:'韓国',yr:DATA_M.years.slice().sort().at(-1),years:null,ov:true,cmpOn:false,cmp:null };
+const SM = { country:'韓国',yr:DATA_M.years.slice().sort().at(-1),years:null,ov:false,cmpOn:false,cmp:null };
 DATA_M.countries.forEach(c => opt($('mCountry'), c, c === '総数' ? '総数（全国籍・地域）' : c));
 $('mCountry').value = SM.country;
 SM.years = defaultBase(SM.country);
@@ -2061,7 +2071,7 @@ DATA_M.years.slice().reverse().forEach(y=>{const a=monthsOf('総数',y)||[],coun
 $('mHy').value=SM.yr;
 $('mCmpOn').addEventListener('change',e=>{SM.cmpOn=e.target.checked;renderMonth();});
 $('mCmp').addEventListener('change',e=>{SM.cmp=e.target.value;renderMonth();});
-$('mOv').addEventListener('change', e => { SM.ov = e.target.checked; renderMonth(); });
+document.querySelectorAll('.lg-m .seg button').forEach(b=>b.addEventListener('click',()=>{SM.ov=b.dataset.ov==='1';document.querySelectorAll('.lg-m .seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderMonth();}));
 $('mHy').addEventListener('change', e => { SM.yr = e.target.value; renderMonth(); });
 $('mCountry').addEventListener('change', e => { SM.country = e.target.value; SM.years = defaultBase(SM.country); drawYearChips(); renderMonth(); });
 drawYearChips();
@@ -2123,7 +2133,7 @@ $('expM').addEventListener('click', () => runExport(() => buildMonthDeck(PptxGen
 '02_月別と休暇_' + (SM.country === '総数' ? '総数' : SM.country) + '_' + SM.yr + '年'));
 $('expTF').addEventListener('click', () => runExport(() => { const p = buildTFDeck(PptxGenJS, { period: ST.period, cmp: ST.cmpOn ? ST.cmp : null, country: ST.country }); addDSSlides(p, SD.ym, {mixYear:MIX.year,mixPeriod:MIX.period}); addSourceSlide(p, 'ds'); return p; },
 '04_免税購入_' + PERIOD_SHORT[ST.period] + (ST.cmpOn ? '_vs_' + PERIOD_SHORT[ST.cmp] : '') + '_' + (ST.country === '全体' ? '全国籍' : ST.country)));
-$('seasonLegend').innerHTML=Object.keys(SEASON_ART).map(name=>'<span>'+seasonSymbol(name,0,0,22)+name+'</span>').join('');
+
 renderMonth(); renderTF();
 
 
