@@ -512,6 +512,20 @@ main{padding:32px 16px 56px}
 .ban-aligned .ban-top .dgroup .srow:last-child,.ban-aligned .demo-kpis .srow:last-child,.ban-aligned .mrow:last-child{margin-bottom:0}
 @media (max-width:960px){.ban-aligned{grid-template-rows:none}.ban-aligned>.ban-card{grid-row:auto;display:block}}
 @media (max-width:640px){.ban-aligned .ban-top,.ban-aligned .ban-bot{padding:16px}}
+/* result header: number block spans title→facts */
+.res-h2{align-items:stretch;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.res-h2 .facts{border-bottom:0;padding-bottom:0;margin-top:12px}
+.res-h2>.kpi,.res-h2>.mini-kpis{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.res-h2>.mini-kpis>div{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:100%;text-align:right}
+.res-h2 .kpi .num,.res-h2 .mini-kpis .num{font-size:30px;line-height:1}
+.res-h2 .kpi .num small,.res-h2 .mini-kpis .num small{font-size:15px}
+@media (max-width:640px){.res-h2{grid-template-columns:1fr}.res-h2>.kpi,.res-h2>.mini-kpis,.res-h2>.mini-kpis>div{align-items:flex-start;text-align:left}}
+/* ch01 right card: two lower blocks share height, content centered */
+.ban-aligned>.ban-card:last-child .ban-bot{display:grid;grid-template-rows:1fr 1fr;padding-top:0;padding-bottom:0}
+.ban-aligned>.ban-card:last-child .ban-bot>*{display:flex!important;flex-direction:column;justify-content:center;padding:18px 0!important;margin:0!important}
+.ban-aligned>.ban-card:last-child .ban-bot>.demo-kpis{border-top:1px solid var(--ban-track)!important}
+.ban-aligned>.ban-card:last-child .ban-top{display:flex;flex-direction:column}
+.ban-aligned>.ban-card:last-child .ban-top>.dgroup{flex:1;display:flex;flex-direction:column;justify-content:center}
 </style>
 </head>
 <body>
@@ -625,11 +639,10 @@ main{padding:32px 16px 56px}
 <div class="fld"><span>期間</span><select id="period" aria-label="期間"></select></div>
 <div class="fld"><span>比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="cmpOn"><span class="tk"></span>比較する</label><select id="cmp" aria-label="比較対象" hidden></select></div></div>
 </div>
-<div class="res-h">
-<div class="ttl" id="cat"></div>
+<div class="res-h res-h2">
+<div class="res-l"><div class="ttl" id="cat"></div><div class="facts" id="sub"></div></div>
 <div class="kpi"><span class="lbl">推計消費額（全国籍・地域）</span><span class="num" id="total"></span><span class="chg" id="totalChg"></span></div>
 </div>
-<div class="facts" id="sub"></div>
 <p class="lead" id="lead"></p>
 <p class="warn" id="warn" hidden>※比較する2期間の長さが異なるため（暦年と1-9月）、増減率は参考値です。</p>
 <div class="legend" id="legend"></div>
@@ -646,11 +659,10 @@ main{padding:32px 16px 56px}
 </div>
 <div class="tabs" role="tablist" id="tabsT" aria-label="表示の切り替え"></div>
 <div role="tabpanel" id="panelT">
-<div class="res-h">
-<div class="ttl" id="tTtl"></div>
+<div class="res-h res-h2">
+<div class="res-l"><div class="ttl" id="tTtl"></div><div class="facts" id="tFacts"></div></div>
 <div class="mini-kpis" id="tKpi"></div>
 </div>
-<div class="facts" id="tFacts"></div>
 <p class="lead" id="tLead"></p>
 <p class="warn" id="tWarn" hidden></p>
 <div class="legend" id="tLegend"></div>
@@ -702,11 +714,10 @@ main{padding:32px 16px 56px}
 </div>
 <div class="tabs" role="tablist" id="tabs3" aria-label="データの種類"></div>
 <div role="tabpanel" id="panel3">
-<div class="res-h">
-<div class="ttl" id="c3ttl"></div>
+<div class="res-h res-h2">
+<div class="res-l"><div class="ttl" id="c3ttl"></div><div class="facts" id="c3facts"></div></div>
 <div class="mini-kpis" id="c3kpi"></div>
 </div>
-<div class="facts" id="c3facts"></div>
 <p class="lead" id="c3lead"></p>
 <p class="warn" id="c3warn" hidden></p>
 <div class="legend" id="c3legend"></div>
