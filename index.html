@@ -551,7 +551,7 @@ main{padding:32px 16px 56px}
 @media (max-width:640px){.ds-top{flex-direction:column-reverse;align-items:stretch}.ds-big{text-align:left}}
 #chR .region-source a{color:var(--navy)}
 
-.lg-m .seg{display:inline-flex;align-items:center;gap:0;margin-right:14px}.lg-m .seg-l{font-size:12px;color:var(--sub);margin-right:10px}.lg-m .seg button{border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-size:12.5px;font-weight:bold;padding:5px 16px;cursor:pointer}.lg-m .seg button+button{border-left:0}.lg-m .seg button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+.lg-m .seg{display:inline-flex;align-items:center;gap:0;margin-right:14px}.lg-m .seg-l{font-size:12px;color:var(--sub);margin-right:10px}.lg-m .seg button{border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-size:12.5px;font-weight:bold;padding:5px 16px;cursor:pointer}.lg-m .seg button+button{margin-left:6px}.lg-m .seg button[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
 .lg-m .seg,.lg-m .seg-l{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 </style>
 </head>
@@ -628,7 +628,7 @@ main{padding:32px 16px 56px}
 </div>
 <p class="lead" id="mLead"></p>
 <p class="warn" id="mWarn" hidden></p>
-<div class="legend lg-m"><span class="seg" role="group" aria-label="グラフに重ねる情報"><span class="seg-l">重ねて表示</span><button type="button" data-ov="0" aria-pressed="true">季節</button><button type="button" data-ov="1" aria-pressed="false">連休</button></span><span class="ovk" hidden><i class="lg-holz"></i>3日以上の連休</span><span><i class="lg-motz"></i>休暇シーズン（当社整理）</span><span><i class="lg-anom"></i>特殊要因のある月（※）</span><input type="checkbox" id="mOv" hidden><span id="seasonLegend" hidden></span></div>
+<div class="legend lg-m"><span class="seg" role="group" aria-label="グラフに重ねる情報"><span class="seg-l">重ねて表示</span><button type="button" data-layer="season" aria-pressed="true">季節</button><button type="button" data-layer="ov" aria-pressed="false">連休</button></span><span class="ovk" hidden><i class="lg-holz"></i>3日以上の連休</span><span><i class="lg-motz"></i>休暇シーズン（当社整理）</span><span><i class="lg-anom"></i>特殊要因のある月（※）</span><input type="checkbox" id="mOv" hidden><span id="seasonLegend" hidden></span></div>
 <div class="sea-wrap"><div id="mSea"></div></div>
 <p class="q" id="mNote"></p>
 <details class="fold" id="fTrend"><summary id="fTrendS"></summary>
@@ -1874,7 +1874,7 @@ if (i) g += '<line x1="' + (L + PW * i / 12) + '" x2="' + (L + PW * i / 12) + '"
 
 });
 // season layer: pale background per season, small label at the top
-if (!SM.ov) MOT_COMMON.forEach(x => spanSegs(x[0], x[1]).forEach((sg, k) => {
+if (SM.season) MOT_COMMON.forEach(x => spanSegs(x[0], x[1]).forEach((sg, k) => {
 const col = (SEASON_ART[x[2]] || {}).color || 'var(--accent)', x0 = L + PW * (sg[0] - 1) / 12, x1 = L + PW * sg[1] / 12;
 g += '<rect x="' + x0 + '" y="' + (plotTop - 26) + '" width="' + (x1 - x0) + '" height="' + (plotBot - plotTop + 26) + '" fill="' + col + '" fill-opacity=".09"/>';
 if (k === 0 || sg[1] - sg[0] >= 1) g += '<text x="' + ((x0 + x1) / 2) + '" y="' + (plotTop - 9) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="' + col + '">' + x[2] + '</text>';
@@ -2016,7 +2016,7 @@ tl += '</div>' + MON.map((m, i) => '<div class="sm sm-s" style="grid-row:2;grid-
 return { main: h, trend: tr, tl: tl };
 }
 
-const SM = { country:'韓国',yr:DATA_M.years.slice().sort().at(-1),years:null,ov:false,cmpOn:false,cmp:null };
+const SM = { country:'韓国',yr:DATA_M.years.slice().sort().at(-1),years:null,ov:false,season:true,cmpOn:false,cmp:null };
 DATA_M.countries.forEach(c => opt($('mCountry'), c, c === '総数' ? '総数（全国籍・地域）' : c));
 $('mCountry').value = SM.country;
 SM.years = defaultBase(SM.country);
@@ -2071,7 +2071,7 @@ DATA_M.years.slice().reverse().forEach(y=>{const a=monthsOf('総数',y)||[],coun
 $('mHy').value=SM.yr;
 $('mCmpOn').addEventListener('change',e=>{SM.cmpOn=e.target.checked;renderMonth();});
 $('mCmp').addEventListener('change',e=>{SM.cmp=e.target.value;renderMonth();});
-document.querySelectorAll('.lg-m .seg button').forEach(b=>b.addEventListener('click',()=>{SM.ov=b.dataset.ov==='1';document.querySelectorAll('.lg-m .seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderMonth();}));
+document.querySelectorAll('.lg-m .seg button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.layer;SM[k]=!SM[k];b.setAttribute('aria-pressed',String(SM[k]));renderMonth();}));
 $('mHy').addEventListener('change', e => { SM.yr = e.target.value; renderMonth(); });
 $('mCountry').addEventListener('change', e => { SM.country = e.target.value; SM.years = defaultBase(SM.country); drawYearChips(); renderMonth(); });
 drawYearChips();
