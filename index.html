@@ -526,6 +526,30 @@ main{padding:32px 16px 56px}
 .ban-aligned>.ban-card:last-child .ban-bot>.demo-kpis{border-top:1px solid var(--ban-track)!important}
 .ban-aligned>.ban-card:last-child .ban-top{display:flex;flex-direction:column}
 .ban-aligned>.ban-card:last-child .ban-top>.dgroup{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* design audit 2026-12-14 */
+.fld>label{font-size:11.5px;color:var(--faint);letter-spacing:.06em;font-weight:normal}
+#chR .ctrl .fld{flex:0 0 auto}#chR .ctrl select{min-width:160px}
+#chR .region-more>summary{list-style:none;display:flex;align-items:center;gap:8px;color:var(--navy);font-weight:bold;font-size:13px}
+#chR .region-more>summary::-webkit-details-marker{display:none}
+#chR .region-more>summary::before{content:"＋";color:var(--accent);width:1.2em}
+#chR .region-more[open]>summary::before{content:"−"}
+/* department-store block: same layout as other result headers */
+.ds-top{flex-direction:row-reverse;align-items:flex-end;border-bottom:1px solid var(--line);margin:6px 0 18px}
+.ds-big{text-align:right;padding-bottom:10px}
+.ds-big b{font-size:30px;line-height:1.1}
+.ds-big em{display:block;margin:4px 0 0}
+.ds-tabs{background:transparent;padding:0;border-radius:0;gap:0;align-self:flex-end;margin-bottom:-1px}
+.ds-tabs button{border-radius:0;padding:11px 16px;font-size:13.5px;font-weight:normal;color:var(--sub);border-bottom:3px solid transparent}
+.ds-tabs button[aria-selected="true"]{background:transparent;box-shadow:none;color:var(--navy);font-weight:bold;border-bottom-color:var(--accent)}
+/* readable notes and sources */
+.notes-body,.pack-muted,#chR .region-meta,#chR .region-source,.ban-src,.q{font-size:13px!important;color:var(--sub)}
+/* download panel: same controls as chapters */
+.pack-toolbar label{font-size:11.5px;color:var(--faint);letter-spacing:.06em}
+.pack-toolbar select{min-width:180px;padding:7px 34px 7px 12px;border:1.5px solid var(--navy);color:var(--navy);font-weight:bold;font-size:13.5px;background:var(--paper);background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 11px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.pack-small{text-decoration:none;font-weight:bold;font-size:13px;padding:6px 0;margin-right:18px}
+.pack-small:hover{color:var(--accent)}
+@media (max-width:640px){.ds-top{flex-direction:column-reverse;align-items:stretch}.ds-big{text-align:left}}
+#chR .region-source a{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -653,9 +677,9 @@ main{padding:32px 16px 56px}
 <section class="chapter" id="chT" aria-labelledby="hTt">
 <div class="ch-h"><span class="ch-no" aria-hidden="true">04</span><h2 id="hTt">免税購入</h2><p>免税手続きをした購入の推計（観光庁）と、百貨店の実際の免税売上（日本百貨店協会）</p><div class="exp"><button class="btn" id="expTF" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>PPT出力</button><button class="btn" type="button" data-pack-scope="tf">まとめて出力</button></div></div>
 <div class="ctrl">
+<div class="fld"><span>品目の国籍・地域</span><select id="tCountry"></select></div>
 <div class="fld"><span>期間</span><select id="tPeriod" aria-label="期間"></select></div>
 <div class="fld"><span>比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="tCmpOn"><span class="tk"></span>比較する</label><select id="tCmp" aria-label="比較対象" hidden></select></div></div>
-<div class="fld"><span>品目の国籍・地域</span><select id="tCountry"></select></div>
 </div>
 <div class="tabs" role="tablist" id="tabsT" aria-label="表示の切り替え"></div>
 <div role="tabpanel" id="panelT">
@@ -687,7 +711,7 @@ main{padding:32px 16px 56px}
 <div class="ds" id="dsBlock">
 <div class="ds-h">
 <div><h3 class="sub-h">百貨店の免税売上（年別・月次推移）</h3><p class="q">日本百貨店協会の公表日程に合わせて更新。年を選ぶと、その年の公表済みの月まで表示します。</p></div>
-<div class="ds-ctl"><div class="fld"><span>表示する年</span><select id="dsYear"></select></div><button class="btn" id="expDS" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>PPT出力</button><button class="btn" type="button" data-pack-scope="ds">まとめて出力</button></div>
+<div class="ds-ctl"><div class="fld"><span>表示する年</span><select id="dsYear"></select></div></div>
 </div>
 <p class="q" id="dsPeriod"></p><div class="ds-top">
 <div class="ds-big" id="dsBig"></div>
@@ -740,9 +764,9 @@ main{padding:32px 16px 56px}
 
 <section class="chapter" id="chR" aria-labelledby="regionTitle">
 <div class="ch-h"><span class="ch-no" aria-hidden="true">06</span><h2 id="regionTitle">訪問エリアと宿泊地</h2><p>都市の訪問地点と、地域の宿泊客源を調べる</p><div class="exp"><button class="btn" id="regionPPT" type="button">PPT出力</button><button class="btn" id="regionCSV" type="button">ローデータ CSV</button></div></div>
-<p class="region-intro">都市・府県と国籍・市場を選んで訪問地点を確認できます。下の宿泊ランキングは地域から客源を調べる機能です。各調査の対象期間・集計方法は図の下に記載しています。</p>
-<details class="fold" open id="regionCityFold"><summary>都市・府県の中で、どこを訪れるかを見る<small>街区・観光地点の訪問率など</small></summary><div class="fold-body"><div class="ctrl"><div class="fld"><label for="regionCity">都市・府県</label><select id="regionCity"><option>東京都</option><option>大阪府</option></select></div><div class="fld"><label for="regionCityGroup">この調査の国籍・市場</label><select id="regionCityGroup"></select></div></div><h3 id="regionCityTitle"></h3><p id="regionCityMeta" class="region-meta"></p><div id="regionCityChart"></div><details class="region-more"><summary>9位以下も見る</summary><div id="regionCityRest"></div></details><p id="regionCitySource" class="region-source"></p></div></details>
-<details class="fold" open id="regionStayFold"><summary>地域を選び、宿泊の多い国籍を見る<small>外国人延べ宿泊者数・人泊</small></summary><div class="fold-body"><div class="ctrl"><div class="fld"><label for="regionPrefecture">宿泊地（都道府県）</label><select id="regionPrefecture"></select></div><div class="fld"><label for="regionStayYear">年</label><select id="regionStayYear"></select></div><div class="fld"><label for="regionStayMonth">集計期間</label><select id="regionStayMonth"><option value="0">年計（1〜12月）</option></select></div><label class="switch"><input type="checkbox" id="regionStayCompare" checked><span class="tk"></span>前年同期と比較</label></div><h3 id="regionStayTitle"></h3><p id="regionStayMeta" class="region-meta"></p><div id="regionStayChart"></div><details class="region-more"><summary>9位以下の国籍も見る</summary><div id="regionStayRest"></div></details><p id="regionStayResidual" class="region-meta"></p><p id="regionStaySource" class="region-source"></p></div></details>
+
+<details class="fold" open id="regionCityFold"><summary>都市・府県の中で、どこを訪れるかを見る<small>街区・観光地点の訪問率など</small></summary><div class="fold-body"><div class="ctrl"><div class="fld"><label for="regionCity">都市・府県</label><select id="regionCity"><option>東京都</option><option>大阪府</option></select></div><div class="fld"><label for="regionCityGroup">この調査の国籍・市場</label><select id="regionCityGroup"></select></div></div><h3 id="regionCityTitle"></h3><p id="regionCityMeta" class="region-meta"></p><div id="regionCityChart"></div><details class="region-more"><summary>9位以下を表示</summary><div id="regionCityRest"></div></details><p id="regionCitySource" class="region-source"></p></div></details>
+<details class="fold" open id="regionStayFold"><summary>地域を選び、宿泊の多い国籍を見る<small>外国人延べ宿泊者数・人泊</small></summary><div class="fold-body"><div class="ctrl"><div class="fld"><label for="regionPrefecture">宿泊地（都道府県）</label><select id="regionPrefecture"></select></div><div class="fld"><label for="regionStayYear">年</label><select id="regionStayYear"></select></div><div class="fld"><label for="regionStayMonth">集計期間</label><select id="regionStayMonth"><option value="0">年計（1〜12月）</option></select></div><label class="switch"><input type="checkbox" id="regionStayCompare" checked><span class="tk"></span>前年同期と比較</label></div><h3 id="regionStayTitle"></h3><p id="regionStayMeta" class="region-meta"></p><div id="regionStayChart"></div><details class="region-more"><summary>9位以下の国籍を表示</summary><div id="regionStayRest"></div></details><p id="regionStayResidual" class="region-meta"></p><p id="regionStaySource" class="region-source"></p></div></details>
 </section>
 
 <section class="pack-panel" id="downloadPack" aria-labelledby="packTitle">
@@ -1752,7 +1776,7 @@ const max = Math.max.apply(null, rows.map(r => Math.max(r.v, r.p || 0))) || 1;
 const ch = $('c3chart'); ch.className = 'chart' + (cmp ? ' cmp' : '');
 ch.setAttribute('aria-label', t.name);
 fillList(ch, rows.map((r, i) => {
-let tracks = '<span class="track"><span class="fill ' + (cmp ? 'cur' : (i < 3 ? 'navy' : '')) + '" style="width:0" data-w="' + (r.v / max * 100).toFixed(2) + '"></span></span>';
+let tracks = '<span class="track"><span class="fill ' + (cmp ? 'cur' : (i === 0 ? 'hi' : '')) + '" style="width:0" data-w="' + (r.v / max * 100).toFixed(2) + '"></span></span>';
 let val = nf(r.v, 1) + '%';
 if (cmp) {
 tracks += '<span class="track"><span class="fill prev" style="width:0" data-w="' + ((r.p || 0) / max * 100).toFixed(2) + '"></span></span>';
@@ -2097,7 +2121,7 @@ $('tCountry').addEventListener('change', e => { ST.country = e.target.value; if 
 drawTabsT();
 $('expM').addEventListener('click', () => runExport(() => buildMonthDeck(PptxGenJS, { country: SM.country, years:SM.years.slice(),hy:SM.yr,cmp:SM.cmpOn?SM.cmp:null }),
 '02_月別と休暇_' + (SM.country === '総数' ? '総数' : SM.country) + '_' + SM.yr + '年'));
-$('expTF').addEventListener('click', () => runExport(() => buildTFDeck(PptxGenJS, { period: ST.period, cmp: ST.cmpOn ? ST.cmp : null, country: ST.country }),
+$('expTF').addEventListener('click', () => runExport(() => { const p = buildTFDeck(PptxGenJS, { period: ST.period, cmp: ST.cmpOn ? ST.cmp : null, country: ST.country }); addDSSlides(p, SD.ym, {mixYear:MIX.year,mixPeriod:MIX.period}); addSourceSlide(p, 'ds'); return p; },
 '04_免税購入_' + PERIOD_SHORT[ST.period] + (ST.cmpOn ? '_vs_' + PERIOD_SHORT[ST.cmp] : '') + '_' + (ST.country === '全体' ? '全国籍' : ST.country)));
 $('seasonLegend').innerHTML=Object.keys(SEASON_ART).map(name=>'<span>'+seasonSymbol(name,0,0,22)+name+'</span>').join('');
 renderMonth(); renderTF();
@@ -2198,7 +2222,7 @@ $('dsTable').innerHTML = h + '</tbody>';
 $('dsYear').addEventListener('change',e=>{SD.year=e.target.value;SD.ym=dsLastInYear(SD.year).ym;MIX.year=SD.year;MIX.period=SD.ym;renderDS();});
 $('dsMixYear').addEventListener('change',e=>{MIX.year=e.target.value;MIX.period=MIX.period==='ytd'?'ytd':dsLastInYear(MIX.year).ym;renderDSMix();});
 $('dsMixPeriod').addEventListener('change',e=>{MIX.period=e.target.value;renderDSMix();});
-$('expDS').addEventListener('click', () => runExport(() => buildDSDeck(PptxGenJS, {ym:SD.ym,mixYear:MIX.year,mixPeriod:MIX.period}), '04_百貨店免税売上_' + dsLabel(SD.ym)));
+
 renderDS();
 
 /* Batch client packs and forward planning. Public inputs only. */
@@ -2228,7 +2252,7 @@ if(['all','plan','month'].includes(scope)){addPRCandidateSlides(p,cs);addPlanOve
 if(scope==='all'||scope==='item'){addSummarySlide(p);DATA.items.forEach(it=>{addItemChartSlide(p,it,SB.period,SB.cmpOn?SB.cmp:null);addItemTableSlide(p,it,SB.period,SB.cmpOn?SB.cmp:null);});addSourceSlide(p,'item');}
 if(scope==='all'||scope==='needs'){cs.forEach(c=>TABS3.forEach(t=>{addNeedsSlide(p,t.id,SC.period,SC.cmpOn?SC.cmp:null,c);addNeedsTable(p,t.id,SC.period,SC.cmpOn?SC.cmp:null,c);}));addSourceSlide(p,'needs');}
 if(scope==='all'||scope==='tf'){cs.forEach(c=>addTFSlides(p,ST.period,ST.cmpOn?ST.cmp:null,c));addTFTable(p,ST.period,ST.cmpOn?ST.cmp:null);addSourceSlide(p,'tf');}
-if(scope==='all'||scope==='ds'){addDSSlides(p,SD.ym,{mixYear:MIX.year,mixPeriod:MIX.period});addSourceSlide(p,'ds');}
+if(scope==='all'||scope==='ds'||scope==='tf'){addDSSlides(p,SD.ym,{mixYear:MIX.year,mixPeriod:MIX.period});addSourceSlide(p,'ds');}
 if(scope==='all'||scope==='region')addRegionPack(p,cs);
 if(recordOnly)return rec;const actual=new PptxGenJS();actual.layout='LAYOUT_16x9';actual.theme={headFontFace:PPT.font,bodyFontFace:PPT.font};actual.title='訪日市場・可視化とローデータ';const raw=rec.pages.filter(x=>x.ops.some(o=>o.name==='addTable'));rec.pages.filter(x=>!x.ops.some(o=>o.name==='addTable')).forEach(x=>replayPackPage(actual,x));if(raw.length){const s=actual.addSlide();s.background={color:'24365C'};s.addText('ローデータ・出典',{x:.6,y:1.65,w:8.8,h:.7,fontFace:PPT.font,fontSize:30,bold:true,color:'FFFFFF'});s.addText('ここからは、図表の確認・再利用に使う元データです。\n未公表・未収録はゼロと区別し、対象期間と出典を添えています。',{x:.6,y:2.7,w:8.8,h:1.1,fontFace:PPT.font,fontSize:15,color:'FFFFFF'});raw.forEach(x=>replayPackPage(actual,x));}return actual;}
 
@@ -2295,7 +2319,7 @@ if(['all','month','plan'].includes(scope))await planning(cs);
 if(['all','item'].includes(scope))for(const it of DATA.items)await item(it);
 if(['all','needs'].includes(scope))for(const c of cs)for(const t of TABS3)await needs(c,t.id);
 if(['all','tf'].includes(scope))for(const c of cs)await tax(c);
-if(['all','ds'].includes(scope))await department();
+if(['all','ds','tf'].includes(scope))await department();
 if(['all','region'].includes(scope)){const all=PACK_COUNTRIES.every(c=>cs.includes(c));for(const ct of regionUnique(REGION.cities.map(r=>r.city)))for(const c of regionUnique(REGION.cities.filter(r=>r.city===ct).map(r=>r.country)))if(all||cs.includes(c))await city(ct,c);for(const place of regionUnique(REGION.stays.map(r=>r.place)))await lodging(place);}
 }else switch(id){case'expDemo':await banner(SA.country);break;case'expM':await monthly(SM.country);break;case'expTF':await tax(ST.country);break;case'expDS':await department();break;case'expCur':await item(SB.item);break;case'expAll':for(const it of DATA.items)await item(it);break;case'expTab':await needs(SC.country,SC.tab);break;case'expTabs':for(const t of TABS3)await needs(SC.country,t.id);break;case'regionPPT':{const s=regionState();await city(s.city,s.cityCountry);await lodging(s.prefecture);break;}case'planExportCurrent':await planning(planCurrentCountries());break;default:throw Error('画像出力の対象を選んでください。');}
 const pages=raw.pages.filter(x=>x.ops.some(o=>o.name==='addTable'));if(pages.length){const s=p.addSlide();pptHeader(s,'ローデータ・出典','図表はWebデザインを高解像度PNG（幅3,360px）で収録。以下の表は編集できます。');pages.forEach(x=>replayPackPage(p,x));}return p;
@@ -2315,7 +2339,7 @@ function regionCitySourceKey(city){return REGION.cities.find(r=>r.city===city)?.
 function regionCityRows(city,c){return regionSort(REGION.cities.filter(r=>r.city===city&&r.country===c));}
 function regionStayRows(p,y,m){return REGION.stays.filter(r=>r.place===p&&r.year===+y&&r.month===+m);}
 function regionRankStay(p,y,m){return regionStayRows(p,y,m).filter(r=>!['その他','総数（国籍不詳を含む）'].includes(r.country)).map(r=>({...r,place:r.country})).sort((a,b)=>(b.value??-1)-(a.value??-1)||a.country.localeCompare(b.country,'ja'));}
-function regionBars(rows,{unit='%',max=100,previous=[],offset=0}={}){if(!rows.length)return '<p class="region-empty">この国籍の個別集計は、この資料に収録されていません。下の「この調査の国籍・市場」から公表区分を選べます。合算市場の値を個別国に置き換えて表示しません。</p>';const W=980,L=330,R=140,P=W-L-R,H=rows.length*52+42,prev=new Map(previous.map(r=>[r.place,r])),fmt=v=>v===null?'未公表':unit==='%'?v.toFixed(1)+'%':Math.round(v).toLocaleString('ja-JP')+'人泊';let svg=`<svg class="region-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${regionEsc(unit==='%'?'地点別の割合ランキング':'国籍別延べ宿泊者数ランキング')}"><text x="${L}" y="15" font-size="12" fill="#667085">0</text><text x="${W-R}" y="15" text-anchor="end" font-size="12" fill="#667085">${unit==='%'?'100%':fmt(max)}</text>`;[0,.25,.5,.75,1].forEach(t=>svg+=`<line x1="${L+P*t}" x2="${L+P*t}" y1="24" y2="${H-8}" stroke="#E7E3DF"/>`);rows.forEach((r,i)=>{const y=30+i*52,b=prev.get(r.place),value=r.value,label=fmt(value)+(r.flag?'＊':''),title=r.place+'：'+label+(b?'／前年同期 '+fmt(b.value)+(b.flag?'＊':''):'');svg+=`<g tabindex="0" aria-label="${regionEsc(title)}"><title>${regionEsc(title)}</title><text x="${L-13}" y="${y+16}" text-anchor="end" font-size="13" fill="#22345A">${offset+i+1}　${regionEsc(r.place)}</text>${value===null?'':`<rect x="${L}" y="${y}" width="${Math.max(0,value/max*P)}" height="${b?14:22}" rx="2" fill="${offset+i===0?'#AC4561':'#566B90'}"/>`}<text x="${L+Math.max(0,(value??0)/max*P)+9}" y="${y+13}" font-size="12" fill="#22345A" font-weight="600">${label}</text>${b&&b.value!==null?`<rect x="${L}" y="${y+18}" width="${b.value/max*P}" height="10" fill="#B5BFCE"/><text x="${L+b.value/max*P+9}" y="${y+28}" font-size="10" fill="#667085">${fmt(b.value)}${b.flag?'＊':''}</text>`:''}</g>`;});return svg+'</svg>';}
+function regionBars(rows,{unit='%',max=100,previous=[],offset=0}={}){if(!rows.length)return '<p class="region-empty">この国籍の個別集計は、この資料に収録されていません。下の「この調査の国籍・市場」から公表区分を選べます。合算市場の値を個別国に置き換えて表示しません。</p>';const W=980,L=330,R=140,P=W-L-R,H=rows.length*52+42,prev=new Map(previous.map(r=>[r.place,r])),fmt=v=>v===null?'未公表':unit==='%'?v.toFixed(1)+'%':Math.round(v).toLocaleString('ja-JP')+'人泊';let svg=`<svg class="region-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${regionEsc(unit==='%'?'地点別の割合ランキング':'国籍別延べ宿泊者数ランキング')}"><text x="${L}" y="15" font-size="12" fill="#667085">0</text><text x="${W-R}" y="15" text-anchor="end" font-size="12" fill="#667085">${unit==='%'?'100%':fmt(max)}</text>`;[0,.25,.5,.75,1].forEach(t=>svg+=`<line x1="${L+P*t}" x2="${L+P*t}" y1="24" y2="${H-8}" stroke="#E7E3DF"/>`);rows.forEach((r,i)=>{const y=30+i*52,b=prev.get(r.place),value=r.value,label=fmt(value)+(r.flag?'＊':''),title=r.place+'：'+label+(b?'／前年同期 '+fmt(b.value)+(b.flag?'＊':''):'');svg+=`<g tabindex="0" aria-label="${regionEsc(title)}"><title>${regionEsc(title)}</title><text x="${L-13}" y="${y+16}" text-anchor="end" font-size="13" fill="#22345A">${offset+i+1}　${regionEsc(r.place)}</text>${value===null?'':`<rect x="${L}" y="${y}" width="${Math.max(0,value/max*P)}" height="${b?14:22}" rx="2" fill="${offset+i===0?'var(--accent)':'var(--bar)'}"/>`}<text x="${L+Math.max(0,(value??0)/max*P)+9}" y="${y+13}" font-size="12" fill="#22345A" font-weight="600">${label}</text>${b&&b.value!==null?`<rect x="${L}" y="${y+18}" width="${b.value/max*P}" height="10" fill="var(--barlite)"/><text x="${L+b.value/max*P+9}" y="${y+28}" font-size="10" fill="#667085">${fmt(b.value)}${b.flag?'＊':''}</text>`:''}</g>`;});return svg+'</svg>';}
 function regionSource(key){const s=REGION.sources[key];return '出典：<a target="_blank" rel="noopener" href="'+regionEsc(s.url)+'">'+regionEsc(s.label)+'</a>　'+regionEsc(s.period)+'。'+regionEsc(s.note)+'　取得確認：'+REGION.checked_at;}
 function regionDrawPair(prefix,rows,options){$(prefix+'Chart').innerHTML=regionBars(rows.slice(0,8),options);$(prefix+'Rest').innerHTML=rows.length>8?regionBars(rows.slice(8),{...options,offset:8}):'';$(prefix+'Rest').parentElement.hidden=rows.length<=8;}
 function regionUpdateCityOptions(){const city=$('regionCity').value,prior=$('regionCityGroup').value,groups=regionUnique(REGION.cities.filter(r=>r.city===city).map(r=>r.country));$('regionCityGroup').innerHTML=groups.map(g=>'<option>'+regionEsc(g)+'</option>').join('');$('regionCityGroup').value=groups.includes(prior)?prior:groups.includes('全体')?'全体':groups[0];}
