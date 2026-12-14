@@ -499,6 +499,19 @@ main{padding:32px 16px 56px}
 .ban-card .gl{margin-left:116px}
 .ch1-ctrl{gap:16px 24px}.ch1-ctrl select{min-width:0}.ch1-ctrl #aCmp{padding-top:6px;padding-bottom:6px}
 @media (max-width:640px){.ban-card .mrow{grid-template-columns:96px minmax(0,1fr) 66px}.ban-card .srow,.ban-card .demo-kpis .srow{grid-template-columns:96px minmax(0,1fr)}.ban-card .gl{margin-left:108px}}
+/* ch01 row alignment across the two cards */
+.ban-aligned{grid-template-rows:auto 1fr}
+.ban-aligned>.ban-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;padding:0}
+.ban-aligned .ban-top,.ban-aligned .ban-bot{padding:22px 24px}
+.ban-aligned .ban-bot{border-top:1px solid var(--ban-track);display:flex;flex-direction:column}
+.ban-aligned .ban-top>.ban-h{margin:0 0 14px;min-height:40px;align-items:flex-start}
+.ban-aligned .ban-bot>.ban-h,.ban-aligned .dgroup .gt{font-size:12.5px;color:var(--ban-sub);margin:0 0 12px;min-height:0}
+.ban-aligned .dgroup,.ban-aligned .demo-kpis{margin:0!important;padding:0!important;border:0!important}
+.ban-aligned .ban-bot .demo-kpis{margin-top:auto!important;padding-top:18px!important;border-top:1px solid var(--ban-track)!important}
+.ban-aligned .ban-bot .dgroup+.demo-kpis{margin-top:auto!important}
+.ban-aligned .ban-top .dgroup .srow:last-child,.ban-aligned .demo-kpis .srow:last-child,.ban-aligned .mrow:last-child{margin-bottom:0}
+@media (max-width:960px){.ban-aligned{grid-template-rows:none}.ban-aligned>.ban-card{grid-row:auto;display:block}}
+@media (max-width:640px){.ban-aligned .ban-top,.ban-aligned .ban-bot{padding:16px}}
 </style>
 </head>
 <body>
@@ -530,24 +543,30 @@ main{padding:32px 16px 56px}
 <div class="ch-h"><span class="ch-no" aria-hidden="true">01</span><h2 id="h1t">訪日客の基本</h2><p>人数・国籍・性別・年代・初訪日の割合</p><div class="exp"><button class="btn" id="expDemo" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>PPT出力</button></div></div>
 <div class="ctrl ch1-ctrl"><div class="fld"><span>表示する年</span><select id="aVisitYear" aria-label="表示する年"></select></div><div class="fld"><span>集計する月まで</span><select id="aVisitPeriod" aria-label="集計する月まで"></select></div><div class="fld"><span>属性の調査期間</span><select id="aPeriod" aria-label="属性の調査期間"></select></div><div class="fld"><span>比較</span><div class="sw-row"><label class="switch"><input type="checkbox" id="aVisitCmpOn"><span class="tk"></span>人数を前年同期と</label><label class="switch"><input type="checkbox" id="aCmpOn"><span class="tk"></span>属性を前回調査と</label><select id="aCmp" aria-label="属性の比較対象" hidden></select></div></div><select id="aVisitCmp" aria-label="訪日人数の比較期間" hidden></select><span id="aVisitCurrent" hidden></span></div>
 <div class="banner">
-<div class="ban-grid">
+<div class="ban-grid ban-aligned">
 <div class="ban-card">
+<div class="ban-top">
 <p class="ban-h"><span>訪日外客数（<span id="bPeriod"></span>）</span></p>
 <div class="ban-big" id="bTotal"></div>
 <div class="ban-yoy" id="bYoy"></div>
 <div class="ban-note" id="bNote"></div>
 <div class="ban-cmp" id="bCmp" hidden></div>
-<div class="ban-sec">
+</div>
+<div class="ban-bot">
 <p class="ban-h"><span>主要市場別の訪日人数（上位8）</span></p>
 <div class="ban-legend" id="bTopLegend" hidden></div>
 <div id="bTop"></div>
 </div>
 </div>
 <div class="ban-card">
+<div class="ban-top">
 <p class="ban-h"><span>旅行者の属性<small id="bSurveyPeriod" style="display:block;font-weight:normal"></small></span><select class="ban-sel" id="bCountry" aria-label="属性を表示する国籍・地域"></select></p>
 <div class="dgroup"><div class="gt">性別</div><div id="bGender"></div></div>
+</div>
+<div class="ban-bot">
 <div class="dgroup"><div class="gt">年代構成</div><div id="bAges"></div><div class="legend-ages" id="bAgeLegend"></div></div>
 <div class="demo-kpis" id="bKpi"></div>
+</div>
 </div>
 </div>
 <details class="ban-src"><summary>人数の内訳・データの出典</summary><p class="ban-note" id="bSurveyScope"></p><div>訪日客数：日本政府観光局（JNTO）「訪日外客数」（クルーズ客を含む。一般客・クルーズ客の内訳は観光庁集計）。属性：観光庁「インバウンド消費動向調査」の回答者構成（ウェイトバック済、15歳以上）。2026年は速報値。</div></details>
