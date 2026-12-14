@@ -603,6 +603,14 @@ details.fold.in-tabs>summary{display:none}
 .pm-bar.estimated{background:#e9e0f6;color:#5b4386;border-color:#cdbde8}
 .pm-bar.anchor{border-style:dashed}
 .pm-off{font-size:13px;color:var(--sub);margin:12px 0 0}
+.plan-mtabs button{position:relative;padding-top:8px}
+.plan-mtabs button small+small{font-size:10.5px}
+.plan-mtabs button.pr-best{border-color:var(--accent)}
+.plan-mtabs button em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:bold;background:var(--accent);color:#fff;padding:0 6px;border-radius:8px;white-space:nowrap}
+.plan-mtabs{margin-top:14px!important;row-gap:14px!important}
+.pm-pr{font-size:13px;color:var(--sub);margin:-6px 0 12px}.pm-pr b{color:var(--accent)}
+.pm-l.ov{font-weight:bold}.pm-l i{font-style:normal;font-size:10px;color:#fff;background:var(--accent);border-radius:7px;padding:0 5px;margin-left:5px;vertical-align:1px}
+.plan-mtabs button small b{color:var(--accent)}.plan-mtabs button[aria-selected="true"] small b{color:#fff}.pm-key{font-size:12px;color:var(--sub);margin:10px 0 0}.pm-key b{color:var(--accent);font-weight:normal}
 </style>
 </head>
 <body>
@@ -2336,18 +2344,18 @@ function renderPlanOverlay(){const cs=planCurrentCountries();if(!cs.length){$('p
 let PLAN_M=new Date().getMonth();
 function planMonthDays(c,m){const n=new Date(Date.UTC(2027,m,0)).getUTCDate(),set=new Set(),bars=[];planVisibleEvents(c,m,true).forEach(e=>{const a=Math.max(1,Date.parse(e.start)<Date.UTC(2027,m-1,1)?1:new Date(e.start+'T00:00:00Z').getUTCDate()),b=Date.parse(e.end)>=Date.UTC(2027,m,1)?n:new Date(e.end+'T00:00:00Z').getUTCDate();for(let d=a;d<=b;d++)set.add(d);bars.push({a,b,e});});return {n,set,bars};}
 function renderPlanMonths(){const cs=planCurrentCountries(),m=PLAN_M+1;
-const cnt=k=>cs.filter(c=>planVisibleEvents(c,k,true).length).length;
-const tabs='<div class="plan-mtabs" role="tablist">'+MON.map((x,i)=>{const k=cnt(i+1);return '<button type="button" data-pm="'+i+'" aria-selected="'+(i===PLAN_M)+'">'+x+'<small>'+k+'か国</small></button>';}).join('')+'</div>';
+const cnt=k=>cs.filter(c=>planVisibleEvents(c,k,true).length).length,PRC=prCandidates(cs,{includeEstimates:true,leadWeeks:4}),pmx=Math.max(0,...PRC.map(r=>r.overlap.length));
+const tabs='<p class="pm-key">各月の数字：休暇のある国数・<b>繁忙期と連休が重なる国数</b>（多い月に「PR候補」）</p><div class="plan-mtabs" role="tablist">'+MON.map((x,i)=>{const k=cnt(i+1);const ov=PRC[i].overlap.length,best=pmx>0&&ov===pmx;return '<button type="button" data-pm="'+i+'" aria-selected="'+(i===PLAN_M)+'"'+(best?' class="pr-best"':'')+'>'+(best?'<em>PR候補</em>':'')+x+'<small>'+k+'か国'+(ov?'・<b>'+ov+'</b>':'')+'</small></button>';}).join('')+'</div>';
 if(!cs.length){$('planMonthFolds').innerHTML=tabs+'<p>対象の国籍・地域を選んでください。</p>';bindPM();return;}
 const rows=cs.map(c=>({c,...planMonthDays(c,m)})),n=rows[0].n,on=rows.filter(r=>r.bars.length),off=rows.filter(r=>!r.bars.length);
 const per=Array.from({length:n},(_,d)=>rows.filter(r=>r.set.has(d+1)).length),mx=Math.max(...per,1),best=per.indexOf(mx);
 const segs=[];per.forEach((v,d)=>{if(v===mx&&mx>0){if(segs.length&&segs.at(-1)[1]===d-1)segs.at(-1)[1]=d;else segs.push([d,d]);}});const segTxt=segs.slice(0,3).map(([a,b])=>m+'/'+(a+1)+(b>a?'〜'+m+'/'+(b+1):'')).join('、')+(segs.length>3?' ほか':'');
 const wk=d=>{const w=new Date(Date.UTC(2027,m-1,d)).getUTCDay();return w===0||w===6;};
-const head='<p class="pm-sum"><b>'+m+'月は'+on.length+'か国で休暇</b>（選択'+cs.length+'か国中）'+(mx>0?'。最も重なるのは'+segTxt+'（'+mx+'か国）':'')+'</p>';
+const pr=PRC[m-1];const head='<p class="pm-sum"><b>'+m+'月は'+on.length+'か国で休暇</b>（選択'+cs.length+'か国中）'+(mx>0?'。最も重なるのは'+segTxt+'（'+mx+'か国）':'')+'</p><p class="pm-pr">例年の繁忙期と3日以上の連休が重なる国：<b>'+(pr.overlap.length?pr.overlap.map(hesc).join('・'):'なし')+'</b>'+(pr.overlap.length&&pr.prepare?'　／　PR開始の目安：<b>'+pr.prepare.slice(5).replace('-','/')+'</b>（月内最初の連休の4週間前）':'')+'</p>';
 const cols='grid-template-columns:120px repeat('+n+',minmax(0,1fr))';
 let g='<div class="pm-grid" style="'+cols+'"><div class="pm-l">日</div>'+Array.from({length:n},(_,d)=>'<div class="pm-d'+(wk(d+1)?' wk':'')+'">'+(d+1)+'</div>').join('');
 g+='<div class="pm-l"><b>休暇中の国数</b></div>'+per.map((v,d)=>'<div class="pm-h'+(v===mx&&mx>0?' top':'')+'" style="--o:'+(v/mx*0.85).toFixed(2)+'" title="'+m+'/'+(d+1)+'：'+v+'か国">'+(v||'')+'</div>').join('');
-on.forEach(r=>{const st=planStatusClass(planRecord(r.c).status);g+='<div class="pm-l">'+hesc(r.c)+'</div><div class="pm-row" style="grid-column:2 / span '+n+';--n:'+n+'">'+r.bars.map(x=>'<span class="pm-bar '+planStatusClass(x.e.status)+(x.e.kind==='festival_anchor'?' anchor':'')+'" style="left:'+((x.a-1)/n*100).toFixed(2)+'%;width:'+((x.b-x.a+1)/n*100).toFixed(2)+'%" title="'+hesc(r.c+'　'+x.e.label+'　'+planDate(x.e)+'（'+x.e.status+'）')+'">'+hesc(x.e.label)+'</span>').join('')+'</div>';});
+on.forEach(r=>{const st=planStatusClass(planRecord(r.c).status);g+='<div class="pm-l'+(pr.overlap.includes(r.c)?' ov':'')+'">'+hesc(r.c)+(pr.overlap.includes(r.c)?'<i>繁忙期</i>':'')+'</div><div class="pm-row" style="grid-column:2 / span '+n+';--n:'+n+'">'+r.bars.map(x=>'<span class="pm-bar '+planStatusClass(x.e.status)+(x.e.kind==='festival_anchor'?' anchor':'')+'" style="left:'+((x.a-1)/n*100).toFixed(2)+'%;width:'+((x.b-x.a+1)/n*100).toFixed(2)+'%" title="'+hesc(r.c+'　'+x.e.label+'　'+planDate(x.e)+'（'+x.e.status+'）')+'">'+hesc(x.e.label)+'</span>').join('')+'</div>';});
 g+='</div>';
 const none=off.length?'<p class="pm-off">休暇なし：'+off.map(r=>hesc(r.c)).join('・')+'</p>':'';
 $('planMonthFolds').innerHTML=tabs+head+'<div class="pm-wrap">'+g+'</div>'+none;bindPM();
@@ -2445,7 +2453,7 @@ foldTabs([...document.querySelectorAll('#chM>details.fold')],false);
 foldTabs([...document.querySelectorAll('#dsBlock>details.ds-f')],false);
 foldTabs([document.getElementById('regionCityFold'),document.getElementById('regionStayFold')],true);
 
-foldTabs(['planCalendarFold','planOverlayFold','planMonthsFold','planPRFold'].map(id=>document.getElementById(id)),true);
+document.getElementById('planPRFold').hidden=true;foldTabs(['planCalendarFold','planOverlayFold','planMonthsFold'].map(id=>document.getElementById(id)),true);
 
 /* region chart hover tooltip */
 (()=>{const tip=document.createElement('div');tip.className='banner-hover';tip.hidden=true;document.body.appendChild(tip);
